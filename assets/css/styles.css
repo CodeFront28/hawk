@@ -1,0 +1,681 @@
+@font-face {
+  font-family: "Clash Display"; /* Имя вашего шрифта */
+  src: url("../fonts/ClashDisplay-Variable.woff2") format("woff2");
+  font-weight: 100 900; /* Диапазон весов */
+  font-style: normal;
+  font-display: swap; /* Рекомендуется для быстрой загрузки */
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Clash Display";
+  font-size: 22px;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #050a16 0%, #010101 40.64%, #050a16 100%);
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+}
+
+.header__container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  aspect-ratio: 1/1;
+  border-radius: 5px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar__item {
+  color: #fff;
+  font-family: "Clash Display";
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  border-radius: 12px;
+  display: flex;
+  padding: 10px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+.navbar__item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar li:nth-child(4) .navbar__item {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.home {
+  padding: 150px 0;
+  background: radial-gradient(
+    51.29% 51.29% at 50% 50%,
+    #0a1124 0%,
+    #050a16 50%,
+    rgba(5, 10, 22, 0) 100%
+  );
+  position: relative;
+  margin-bottom: 100px;
+}
+.home__container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  align-self: stretch;
+  width: max-content;
+}
+
+.home__container span {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Clash Display";
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 80%; /* 40px */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.home__container h1 {
+  color: #fff;
+  leading-trim: both;
+  text-edge: cap;
+  font-family: "Clash Display";
+  font-size: 300px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 80%; /* 240px */
+  text-transform: uppercase;
+  position: relative;
+  right: 8px;
+}
+
+.home h1 .blue {
+  color: rgba(0, 229, 255, 0.8);
+  leading-trim: both;
+  text-edge: cap;
+  font-family: "Clash Display";
+  font-size: 300px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 80%; /* 240px */
+  text-transform: uppercase;
+}
+
+.home__container p {
+  text-transform: lowercase;
+}
+
+.home__svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cases {
+  margin-bottom: 100px;
+}
+
+.cases__container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.cases h2,
+.faq h2,
+.contact h2 {
+  color: #fff;
+  font-family: "Clash Display";
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 120%;
+  text-transform: uppercase;
+}
+
+.cases__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  align-self: stretch;
+}
+
+.cases__header ul {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 20px;
+}
+
+.cases__header li:hover {
+  color: #fff;
+}
+
+.cases__header li {
+  transition: all 0.3s ease;
+}
+.cases__header li.active {
+  color: #fff;
+}
+
+.cases__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 трека */
+  gap: 15px;
+}
+
+.case {
+  grid-column: span 1;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  padding: 48px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  height: 405px;
+  position: relative;
+}
+
+.case__description {
+  font-size: 18px;
+  font-weight: 400;
+  color: #b5b9c9;
+  line-height: 150%;
+  max-width: 100%;
+}
+
+.case:nth-child(4n + 1),
+.case:nth-child(4n + 4) {
+  grid-column: span 2; /* широкая (2fr) */
+  .case__description {
+    max-width: 80%;
+  }
+}
+
+.case__img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+}
+
+.case__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.3s ease;
+}
+
+.case:hover .case__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.case:hover .case__img {
+  filter: brightness(0.2);
+}
+
+.case__title {
+  color: #fff;
+  font-size: 40px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.faq {
+  margin-bottom: 100px;
+}
+
+.faq__container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.faq__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.faq__item {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+}
+
+.faq__question {
+  color: #fff;
+  font-family: "Clash Display";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.faq__answer {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Clash Display";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.contact {
+  margin-bottom: 100px;
+}
+.contact__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.buttons .btn {
+  width: 330px;
+}
+
+.btn {
+  display: flex;
+  padding: 30px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 140%;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.btn.main {
+  background: #00e5ff;
+  color: #000;
+}
+.btn.second {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.footer {
+}
+
+.footer span {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  transform: translateX(56px);
+}
+.footer__container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.socials svg {
+  transition: all 0.3s ease;
+}
+
+.socials svg:hover {
+  path {
+    fill-opacity: 0.6;
+  }
+}
+
+a,
+.btn,
+button {
+  cursor: pointer;
+}
+
+.portfolio h1 {
+  color: #fff;
+  font-family: "Clash Display";
+  font-size: 120px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  text-transform: uppercase;
+}
+
+.portfolio h1 .blue {
+  color: #00e5ff;
+}
+
+.portfolio .cases {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.portfolio__container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 70px;
+}
+
+.project {
+  margin-bottom: 100px;
+}
+
+.project__container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 100px;
+}
+
+.project__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
+}
+
+.project__wrap a {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 18px;
+  font-weight: 400;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.project h1 {
+  color: #fff;
+  font-size: 100px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.project__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.project__text p {
+  max-width: 800px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.project__img {
+  border-radius: 12px;
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  height: 600px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cta {
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 229, 255, 0.05) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  border: 0.5px solid rgba(255, 255, 255, 0.5);
+  width: 100%;
+  padding: 80px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cta h2 {
+  color: #fff;
+  text-align: center;
+  font-size: 50px;
+  font-weight: 600;
+}
+
+.cta p {
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.cta .btn {
+  color: #000;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 20px 45px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1100px) {
+  .home h1,
+  .home h1 .blue {
+    font-size: 200px;
+  }
+
+  .cases__list {
+    grid-template-columns: 1fr;
+  }
+
+  .case {
+    grid-column: span 2;
+  }
+
+  .cases__list {
+    width: 100%;
+  }
+
+  .case {
+    height: auto;
+    min-height: 400px;
+    max-height: 600px;
+  }
+}
+
+@media (max-width: 800px) {
+  .home__container {
+    width: 100%;
+  }
+
+  .home h1,
+  .home h1 .blue {
+    font-size: 160px;
+  }
+
+  .home span {
+    font-size: 40px;
+  }
+
+  .home {
+    padding: 40px 0;
+  }
+
+  .contact .buttons {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .portfolio h1 {
+    font-size: 80px;
+  }
+
+  .project h1 {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home h1,
+  .home h1 .blue {
+    font-size: 100px;
+  }
+
+  .home span {
+    font-size: 30px;
+  }
+
+  .navbar li:nth-child(1),
+  .navbar li:nth-child(2),
+  .navbar li:nth-child(3) {
+    display: none;
+  }
+
+  .home,
+  .cases,
+  .faq,
+  .contact,
+  .project {
+    margin-bottom: 50px;
+  }
+
+  .cases h2,
+  .faq h2,
+  .contact h2 {
+    font-size: 36px;
+  }
+
+  .cases__container,
+  .faq__container,
+  .contact__container {
+    gap: 20px;
+  }
+
+  .cases__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .cases__header li {
+    font-size: 18px;
+  }
+
+  .buttons .btn {
+    width: 100%;
+  }
+
+  .contact .buttons {
+    gap: 20px;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 20px;
+    gap: 8px;
+  }
+
+  .footer span {
+    transform: translateX(0px);
+  }
+
+  .portfolio h1 {
+    font-size: 50px;
+  }
+
+  .portfolio__container {
+    gap: 50px;
+  }
+
+  .project__container {
+    gap: 50px;
+  }
+
+  .project h1 {
+    font-size: 50px;
+  }
+
+  .project__text p {
+    font-size: 18px;
+  }
+
+  .project__img {
+    height: auto;
+  }
+
+  .cta {
+    padding: 40px;
+    gap: 20px;
+  }
+
+  .cta h2 {
+    font-size: 30px;
+  }
+
+  .cta p {
+    font-size: 16px;
+  }
+}
